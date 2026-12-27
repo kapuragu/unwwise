@@ -185,8 +185,27 @@ class Program
                                     var argumentStateId = reader.ReadUInt32();AddHash(argumentStateId);//DUMP
                                 }
                                 reader.Skip((int)argCount);
-                                var sizeofentryarray = reader.ReadUInt32();
-                                reader.Skip(0x1);
+                                reader.Skip(0x4+0x1+0x4+0x2);
+                                var childrenCount = reader.ReadUInt16();
+                                reader.Skip(0x4);
+                                
+                                int[] pathCollections = new int[childrenCount];
+                                for (int j = 0; j < childrenCount; j++)
+                                {
+                                    var groupNameId = reader.ReadUInt32();AddHash(groupNameId);//DUMP
+                                    reader.Skip(0x2);
+                                    pathCollections[j] = reader.ReadUInt16();
+                                    reader.Skip(0x4);
+                                }
+
+                                for (int j = 0; j < childrenCount; j++)
+                                {
+                                    for (int k = 0; k < pathCollections[j]; k++)
+                                    {
+                                        var stateNameId = reader.ReadUInt32();AddHash(stateNameId);//DUMP
+                                        reader.Skip(0x4+0x4);
+                                    }
+                                }
                                 
                                 break;
                         }
