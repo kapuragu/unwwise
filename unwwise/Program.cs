@@ -439,10 +439,9 @@ class Program
                                 
                                 break;
                             case ObjectType.MotionBus:
-                                AddHash(objectId);
-                                break;
                             case ObjectType.Effect:
                             case ObjectType.Custom:
+                                AddHash(objectId);
                                 break;
                         }
 
@@ -611,7 +610,9 @@ class Program
             var destCount = reader.ReadUInt32();
             reader.Skip((int)(0x4*destCount));
             reader.Skip((0x4 * 5)+0x1);
-            reader.Skip((0x4 * 5)+0x2+0x1+0x1);
+            reader.Skip((0x4 * 3));
+            var custom_cue_filter_name_hash = reader.ReadUInt32();AddHash(custom_cue_filter_name_hash);
+            reader.Skip(0x4+0x2+0x1+0x1);
             var allocateTransObject = reader.ReadBoolean();
             if (allocateTransObject)
             {
